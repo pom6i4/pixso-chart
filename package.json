@@ -1,0 +1,39 @@
+{
+  "name": "pixso-chart",
+  "version": "1.0.0",
+  "description": "Open-source charting plugin for Pixso — create editable Donut, Bar, Line, Area, Radar, Mixed, and Scatter charts from your data or CSV",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:ui": "vite build",
+    "build:plugin": "BUILD_TARGET=plugin vite build",
+    "build": "npm run build:ui && npm run build:plugin && node scripts/copy-manifest.mjs",
+    "pack": "npm run build && node scripts/pack-zip.mjs",
+    "dev": "npm run build:ui -- --watch"
+  },
+  "devDependencies": {
+    "jszip": "^3.10.1",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-singlefile": "^2.2.0"
+  },
+  "license": "MIT",
+  "author": "Roman Kuligin <pom6i4@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pom6i4/pixso-chart"
+  },
+  "keywords": [
+    "pixso",
+    "plugin",
+    "charts",
+    "bar",
+    "donut",
+    "line",
+    "area",
+    "radar",
+    "scatter",
+    "mixed",
+    "data-visualization"
+  ]
+}

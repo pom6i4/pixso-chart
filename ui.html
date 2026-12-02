@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixso Chart</title>
+</head>
+
+<body>
+  <div id="app">
+    <div class="scroll-body">
+
+      <!-- Chart Type Selector -->
+      <section class="section">
+        <div class="section-header-row">
+          <label class="section-label">Chart Type</label>
+        </div>
+        <div class="chart-types">
+          <button class="chart-type-btn active" data-type="donut" type="button" title="Donut / Pie">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <circle cx="10" cy="10" r="7.2" stroke="currentColor" stroke-width="2.8" opacity="0.35" />
+              <path d="M10 2.8 A7.2 7.2 0 0 1 17.2 10" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+            <span>Donut</span>
+          </button>
+          <button class="chart-type-btn" data-type="bar" type="button" title="Bar">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <rect x="2.5" y="9" width="3.8" height="8.5" rx="1" fill="currentColor" opacity="0.45" />
+              <rect x="8.1" y="4.5" width="3.8" height="13" rx="1" fill="currentColor" opacity="0.75" />
+              <rect x="13.7" y="6.8" width="3.8" height="10.7" rx="1" fill="currentColor" />
+            </svg>
+            <span>Bar</span>
+          </button>
+          <button class="chart-type-btn" data-type="line" type="button" title="Line">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <polyline points="2.5,15.5 6.5,8.5 10.5,12 14.5,4.5 17.5,8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="6.5" cy="8.5" r="1.8" fill="currentColor" />
+              <circle cx="14.5" cy="4.5" r="1.8" fill="currentColor" />
+            </svg>
+            <span>Line</span>
+          </button>
+          <button class="chart-type-btn" data-type="area" type="button" title="Area">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <path d="M2.5,17 L2.5,13.5 L6.5,8.5 L10.5,12 L14.5,4.5 L17.5,8.5 L17.5,17 Z" fill="currentColor" opacity="0.24" />
+              <polyline points="2.5,13.5 6.5,8.5 10.5,12 14.5,4.5 17.5,8.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Area</span>
+          </button>
+          <button class="chart-type-btn" data-type="radar" type="button" title="Radar">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <polygon points="10,2.5 17,7.5 14.5,16 5.5,16 3,7.5" stroke="currentColor" stroke-width="1.1" opacity="0.35" />
+              <polygon points="10,5.2 14.2,8.4 13,13.8 7,13.8 5.8,8.4" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            </svg>
+            <span>Radar</span>
+          </button>
+          <button class="chart-type-btn" data-type="mixed" type="button" title="Mixed (Bar + Line)">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <rect x="2.5" y="10.5" width="3.8" height="7" rx="1" fill="currentColor" opacity="0.45" />
+              <rect x="8.1" y="7" width="3.8" height="10.5" rx="1" fill="currentColor" opacity="0.45" />
+              <rect x="13.7" y="8.8" width="3.8" height="8.7" rx="1" fill="currentColor" opacity="0.45" />
+              <polyline points="4.4,7.5 10,3.5 15.6,5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Mixed</span>
+          </button>
+          <button class="chart-type-btn" data-type="scatter" type="button" title="Scatter">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+              <circle cx="4.5" cy="6.5" r="2.2" fill="currentColor" opacity="0.7" />
+              <circle cx="9.2" cy="14" r="2.2" fill="currentColor" opacity="0.85" />
+              <circle cx="14.2" cy="4.8" r="2.2" fill="currentColor" />
+              <circle cx="16.5" cy="10.5" r="2.2" fill="currentColor" opacity="0.65" />
+              <circle cx="7.4" cy="9.2" r="2" fill="currentColor" opacity="0.45" />
+            </svg>
+            <span>Scatter</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Data Table -->
+      <section class="section">
+        <div class="section-header-row">
+          <label class="section-label">Data</label>
+          <span id="data-count" class="header-badge" style="display:none">0 items</span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead id="data-thead">
+              <tr>
+                <th></th>
+                <th>Label</th>
+                <th>Value</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="data-tbody"></tbody>
+          </table>
+        </div>
+        <div class="data-actions">
+          <button id="btn-add-row" class="btn btn-sm" type="button">+ Add</button>
+          <button id="btn-add-series" class="btn btn-sm" type="button" style="display:none">+ Series</button>
+          <button id="btn-remove-series" class="btn btn-sm" type="button" style="display:none">− Series</button>
+          <button id="btn-random" class="btn btn-sm btn-with-icon" type="button" title="Generate random data">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <path d="M2.5 5h2.2c1.1 0 2 .6 2.6 1.5l1.4 2c.6.9 1.5 1.5 2.6 1.5h2.2M11.5 3.5l2 1.5-2 1.5M2.5 11h2.2c1.1 0 2-.6 2.6-1.5M11.5 9.5l2 1.5-2 1.5M13.5 5h-2.2c-1.1 0-2 .6-2.6 1.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Random</span>
+          </button>
+          <button id="btn-paste" class="btn btn-sm btn-with-icon" type="button" title="Paste CSV or JSON data">
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+              <rect x="3.5" y="3.5" width="9" height="10.5" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+              <path d="M6 3.5V2.8A1.3 1.3 0 0 1 7.3 1.5h1.4A1.3 1.3 0 0 1 10 2.8v.7" stroke="currentColor" stroke-width="1.3" />
+              <path d="M6 7.5h4M6 10.2h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+            </svg>
+            <span>Paste CSV</span>
+          </button>
+        </div>
+        <textarea id="paste-area" class="paste-area" style="display:none" placeholder="Paste CSV or JSON data here..." rows="4"></textarea>
+        <button id="btn-parse" class="btn btn-sm btn-parse" type="button" style="display:none">Parse</button>
+        <div id="csv-preview" class="csv-preview" style="display:none">
+          <div class="csv-preview-header">
+            <span class="csv-preview-title">Preview</span>
+            <span id="csv-preview-count" class="header-badge">0 rows</span>
+          </div>
+          <div class="csv-preview-table-wrap">
+            <table class="data-table csv-table">
+              <thead id="csv-preview-thead"></thead>
+              <tbody id="csv-preview-tbody"></tbody>
+            </table>
+          </div>
+          <div class="csv-preview-actions">
+            <button id="csv-cancel" class="btn btn-sm" type="button">Cancel</button>
+            <button id="csv-apply" class="btn btn-sm btn-accent-sm" type="button">Apply</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shape (per chart type) -->
+      <details class="accordion design-ctrl" data-charts="donut">
+        <summary class="accordion-header">Donut</summary>
+        <div class="accordion-body">
+          <div class="slider-field">
+            <label class="field-label">Ring Thickness <span id="val-thickness" class="slider-val">45%</span></label>
+            <input id="opt-thickness" type="range" min="10" max="100" value="45" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Corner Radius <span id="val-segcorner" class="slider-val">0%</span></label>
+            <input id="opt-segcorner" type="range" min="0" max="100" value="0" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Start Angle <span id="val-angle" class="slider-val">0°</span></label>
+            <input id="opt-angle" type="range" min="0" max="360" value="0" step="15" class="slider" />
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion design-ctrl" data-charts="bar">
+        <summary class="accordion-header">Bar</summary>
+        <div class="accordion-body">
+          <div class="field">
+            <label class="field-label">Mode</label>
+            <select id="opt-barmode" class="field-select field-select-sm">
+              <option value="single">Single</option>
+              <option value="stacked">Stacked</option>
+              <option value="grouped">Grouped</option>
+              <option value="stacked-grouped">Stacked+Grouped</option>
+            </select>
+          </div>
+          <div class="slider-field" id="field-stackgroupsize" style="display:none">
+            <label class="field-label">Group Size <span id="val-stackgroupsize" class="slider-val">2</span></label>
+            <input id="opt-stackgroupsize" type="range" min="2" max="10" value="2" step="1" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Bar Width <span id="val-barwidth" class="slider-val">80%</span></label>
+            <input id="opt-barwidth" type="range" min="10" max="100" value="80" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Bar Gap <span id="val-bargap" class="slider-val">0%</span></label>
+            <input id="opt-bargap" type="range" min="0" max="50" value="0" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Corner Radius <span id="val-barcorner" class="slider-val">5%</span></label>
+            <input id="opt-barcorner" type="range" min="0" max="100" value="5" class="slider" />
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" id="opt-horizontal" /><span>Horizontal</span></label>
+            <label class="toggle"><input type="checkbox" id="opt-floating-bar" /><span>Floating</span></label>
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion design-ctrl" data-charts="line">
+        <summary class="accordion-header">Line</summary>
+        <div class="accordion-body">
+          <div class="slider-field">
+            <label class="field-label">Line Width <span id="val-linewidth-line" class="slider-val">2.5px</span></label>
+            <input id="opt-linewidth-line" type="range" min="1" max="128" value="2.5" step="0.5" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Point Size <span id="val-pointsize-line" class="slider-val">4px</span></label>
+            <input id="opt-pointsize-line" type="range" min="0" max="128" value="4" class="slider" />
+          </div>
+          <label class="toggle"><input type="checkbox" id="opt-smooth-line" /><span>Smooth Curve</span></label>
+          <div class="design-row">
+            <div class="design-col">
+              <label class="field-label">Stepped</label>
+              <select id="opt-stepped-line" class="field-select field-select-sm">
+                <option value="off">Off</option>
+                <option value="before">Before</option>
+                <option value="after">After</option>
+                <option value="middle">Middle</option>
+              </select>
+            </div>
+            <div class="design-col">
+              <label class="field-label">Dash</label>
+              <select id="opt-dash-line" class="field-select field-select-sm">
+                <option value="solid">Solid</option>
+                <option value="dashed">Dashed</option>
+                <option value="dotted">Dotted</option>
+                <option value="dash-dot">Dash-Dot</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion design-ctrl" data-charts="area">
+        <summary class="accordion-header">Area</summary>
+        <div class="accordion-body">
+          <div class="slider-field">
+            <label class="field-label">Line Width <span id="val-linewidth-area" class="slider-val">2.5px</span></label>
+            <input id="opt-linewidth-area" type="range" min="1" max="128" value="2.5" step="0.5" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Fill Opacity <span id="val-fillopacity-area" class="slider-val">25%</span></label>
+            <input id="opt-fillopacity-area" type="range" min="0" max="100" value="25" class="slider" />
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" id="opt-smooth-area" /><span>Smooth Curve</span></label>
+            <label class="toggle"><input type="checkbox" id="opt-stacked-area" /><span>Stacked</span></label>
+            <label class="toggle"><input type="checkbox" id="opt-gradient-area" /><span>Gradient Fill</span></label>
+          </div>
+          <div class="field">
+            <label class="field-label">Dash</label>
+            <select id="opt-dash-area" class="field-select field-select-sm">
+              <option value="solid">Solid</option>
+              <option value="dashed">Dashed</option>
+              <option value="dotted">Dotted</option>
+              <option value="dash-dot">Dash-Dot</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion design-ctrl" data-charts="radar">
+        <summary class="accordion-header">Radar</summary>
+        <div class="accordion-body">
+          <div class="slider-field">
+            <label class="field-label">Line Width <span id="val-linewidth-radar" class="slider-val">2.5px</span></label>
+            <input id="opt-linewidth-radar" type="range" min="1" max="128" value="2.5" step="0.5" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Point Size <span id="val-pointsize-radar" class="slider-val">4px</span></label>
+            <input id="opt-pointsize-radar" type="range" min="0" max="128" value="4" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Fill Opacity <span id="val-fillopacity-radar" class="slider-val">25%</span></label>
+            <input id="opt-fillopacity-radar" type="range" min="0" max="100" value="25" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Grid Levels <span id="val-gridlevels" class="slider-val">3</span></label>
+            <input id="opt-gridlevels" type="range" min="2" max="8" value="3" class="slider" />
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion design-ctrl" data-charts="mixed">
+        <summary class="accordion-header">Mixed</summary>
+        <div class="accordion-body">
+          <div class="slider-field">
+            <label class="field-label">Line Width <span id="val-linewidth-mixed" class="slider-val">2.5px</span></label>
+            <input id="opt-linewidth-mixed" type="range" min="1" max="128" value="2.5" step="0.5" class="slider" />
+          </div>
+          <div class="slider-field">
+            <label class="field-label">Point Size <span id="val-pointsize-mixed" class="slider-val">4px</span></label>
+            <input id="opt-pointsize-mixed" type="range" min="0" max="128" value="4" class="slider" />
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion design-ctrl" data-charts="scatter">
+        <summary class="accordion-header">Scatter</summary>
+        <div class="accordion-body">
+          <div class="slider-field">
+            <label class="field-label">Point Size <span id="val-pointsize-scatter" class="slider-val">5px</span></label>
+            <input id="opt-pointsize-scatter" type="range" min="1" max="128" value="5" class="slider" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Display -->
+      <details class="accordion">
+        <summary class="accordion-header">Display</summary>
+        <div class="accordion-body">
+          <div class="field">
+            <label class="field-label">Title</label>
+            <input id="chart-title" class="field-input" type="text" placeholder="Chart title (optional)" />
+          </div>
+          <div class="toggles">
+            <label class="toggle"><input type="checkbox" id="opt-labels" checked /><span>Labels</span></label>
+            <label class="toggle"><input type="checkbox" id="opt-values" checked /><span>Values</span></label>
+            <label class="toggle"><input type="checkbox" id="opt-legend" checked /><span>Legend</span></label>
+            <label class="toggle display-toggle" data-charts="bar,line,area,radar,mixed,scatter"><input type="checkbox" id="opt-grid" checked /><span>Grid</span></label>
+            <label class="toggle display-toggle" data-charts="donut"><input type="checkbox" id="opt-centertotal" checked /><span>Center Total</span></label>
+            <label class="toggle display-toggle" data-charts="bar,line,area,radar,mixed,scatter"><input type="checkbox" id="opt-gridvalues" checked /><span>Grid Values</span></label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Color -->
+      <details class="accordion">
+        <summary class="accordion-header">Color</summary>
+        <div class="accordion-body">
+          <div class="field">
+            <label class="field-label">Palette</label>
+            <div class="palette-header">
+              <select id="palette-select" class="field-select palette-select"></select>
+              <button id="btn-delete-palette" class="btn-icon" type="button" title="Delete preset">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 4.5h10M6 4.5V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v1.5M4.5 4.5l.6 8.5a1 1 0 0 0 1 .9h3.8a1 1 0 0 0 1-.9l.6-8.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <div id="palette-preview" class="palette-preview"></div>
+            <div id="palette-save-row" class="palette-save-row" style="display:none">
+              <input id="preset-name" class="field-input" type="text" placeholder="Preset name..." />
+              <button id="btn-save-palette" class="btn btn-sm" type="button">Save</button>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Stroke -->
+      <details class="accordion design-ctrl" data-charts="bar,line,area,mixed">
+        <summary class="accordion-header">Stroke</summary>
+        <div class="accordion-body">
+          <div class="design-row">
+            <div class="design-col">
+              <label class="field-label">Width <span id="val-strokewidth" class="slider-val">0px</span></label>
+              <input id="opt-strokewidth" type="range" min="0" max="10" value="0" step="0.5" class="slider" />
+            </div>
+            <div class="design-col design-col-color">
+              <label class="field-label">Color</label>
+              <input id="opt-strokecolor" type="color" value="#000000" class="color-swatch-input" />
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Grid -->
+      <details class="accordion design-ctrl" data-charts="bar,line,area,radar,mixed,scatter">
+        <summary class="accordion-header">Grid</summary>
+        <div class="accordion-body">
+          <div class="grid-ctrl-row">
+            <label class="toggle grid-toggle">
+              <input id="opt-hgrid" type="checkbox" checked />
+              <span>Horiz.</span>
+              <span id="val-hgridlines" class="slider-val">5</span>
+            </label>
+            <input id="opt-hgridlines" type="range" min="1" max="20" value="5" class="slider" />
+          </div>
+          <div class="grid-ctrl-row">
+            <label class="toggle grid-toggle">
+              <input id="opt-vgrid" type="checkbox" />
+              <span>Vert.</span>
+              <span id="val-vgridlines" class="slider-val">5</span>
+            </label>
+            <input id="opt-vgridlines" type="range" min="1" max="20" value="5" class="slider" />
+            <input id="opt-gridcolor" type="color" value="#888888" class="color-swatch-input color-swatch-sm" title="Grid color" />
+          </div>
+        </div>
+      </details>
+
+      <!-- Font -->
+      <details class="accordion">
+        <summary class="accordion-header">Font</summary>
+        <div class="accordion-body">
+          <div class="design-row">
+            <div class="design-col">
+              <label class="field-label">Size <span id="val-fontsize" class="slider-val">12px</span></label>
+              <input id="opt-fontsize" type="range" min="8" max="24" value="12" class="slider" />
+            </div>
+            <div class="design-col design-col-narrow">
+              <label class="field-label">Weight</label>
+              <select id="opt-fontweight" class="field-select field-select-sm">
+                <option value="400">Regular</option>
+                <option value="600" selected>Semi-Bold</option>
+                <option value="700">Bold</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Family</label>
+            <select id="opt-fontfamily" class="field-select">
+              <option value="Inter">Inter</option>
+              <option value="Roboto">Roboto</option>
+              <option value="Open Sans">Open Sans</option>
+              <option value="Noto Sans">Noto Sans</option>
+              <option value="Montserrat">Montserrat</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+    </div>
+
+    <!-- Sticky Size + Create/Update CTA -->
+    <footer class="section-bottom">
+      <div class="generate-row">
+        <div class="size-row">
+          <div class="size-field">
+            <span class="size-tag">W</span>
+            <input id="chart-width" class="field-input size-input" type="number" value="600" min="200" max="2000" />
+          </div>
+          <span class="size-x">×</span>
+          <div class="size-field">
+            <span class="size-tag">H</span>
+            <input id="chart-height" class="field-input size-input" type="number" value="400" min="200" max="2000" />
+          </div>
+        </div>
+        <button id="btn-generate" class="btn btn-generate" type="button">Create Chart</button>
+      </div>
+      <div id="status" class="status"></div>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
