@@ -24,13 +24,17 @@
 
 ## Screenshots
 
-| Donut + Smart Update (Dark) | Grouped Bar (Dark) |
+| Donut (Dark Theme) | Grouped Bar (Dark Theme) |
 |:---:|:---:|
 | ![Donut Dark](assets/screenshots/01-donut-dark.png) | ![Grouped Bar Dark](assets/screenshots/02-bar-dark.png) |
 
-| Smooth Gradient Area (Light) | Radar Chart (Light) |
+| Smooth Line (Dark Theme) | Radar Chart (Dark Theme) |
 |:---:|:---:|
-| ![Area Light](assets/screenshots/03-area-light.png) | ![Radar Light](assets/screenshots/04-radar-light.png) |
+| ![Smooth Line Dark](assets/screenshots/03-line-dark.png) | ![Radar Dark](assets/screenshots/04-radar-dark.png) |
+
+| Smooth Gradient Area (Light Theme) |
+|:---:|
+| ![Smooth Area Light](assets/screenshots/05-area-light.png) |
 
 ## Installation
 
